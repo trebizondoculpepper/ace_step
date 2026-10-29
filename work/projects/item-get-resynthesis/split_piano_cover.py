@@ -42,5 +42,5 @@ def make_cue(name: str, source: Path, source_filter: str, duration: float) -> No
 
 
 if __name__ == "__main__":
-    make_cue("reveal-suspense", SUSPENSE_SOURCE, "atrim=start=6.10:duration=3.05", 3.05)
+    make_cue("reveal-suspense", SUSPENSE_SOURCE, "atrim=start=8.13:duration=1.10", 1.10)
     make_cue("reveal-fanfare", FANFARE_SOURCE, "atrim=start=10.60:end=13.99,atempo=1.356", 2.5)
