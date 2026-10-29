@@ -8,7 +8,9 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[4]
 GAME = ROOT / "simulation_of_boring_things"
-SOURCE = Path(__file__).resolve().parent / "renders/piano-cover-n050_1.wav"
+RENDERS = Path(__file__).resolve().parent / "renders"
+SUSPENSE_SOURCE = RENDERS / "piano-cover-suspense-n070_1.wav"
+FANFARE_SOURCE = RENDERS / "piano-cover-n050_1.wav"
 OUT = GAME / "resources/sound/music/item-reveal"
 
 
@@ -17,7 +19,7 @@ def command(*args: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(args, capture_output=True, text=True, check=True)
 
 
-def make_cue(name: str, source_filter: str, duration: float) -> None:
+def make_cue(name: str, source: Path, source_filter: str, duration: float) -> None:
     """Cut, fade, peak-set and encode one mono MP3 of exact game duration."""
     with tempfile.TemporaryDirectory() as temp:
         wav = Path(temp) / "cue.wav"
@@ -27,7 +29,7 @@ def make_cue(name: str, source_filter: str, duration: float) -> None:
             f"apad=pad_dur={duration},atrim=duration={duration},"
             f"afade=t=in:st=0:d=0.005,afade=t=out:st={duration - 0.03}:d=0.03"
         )
-        command("ffmpeg", "-v", "error", "-y", "-i", str(SOURCE), "-af", filters,
+        command("ffmpeg", "-v", "error", "-y", "-i", str(source), "-af", filters,
                 "-ar", "48000", str(wav))
         measured = command("ffmpeg", "-i", str(wav), "-af", "volumedetect", "-f", "null", "-")
         match = re.search(r"max_volume: ([\d.-]+) dB", measured.stderr)
@@ -40,5 +42,5 @@ def make_cue(name: str, source_filter: str, duration: float) -> None:
 
 
 if __name__ == "__main__":
-    make_cue("reveal-suspense", "atrim=start=6.10:duration=3.05", 3.05)
-    make_cue("reveal-fanfare", "atrim=start=10.60:end=13.99,atempo=1.356", 2.5)
+    make_cue("reveal-suspense", SUSPENSE_SOURCE, "atrim=start=6.10:duration=3.05", 3.05)
+    make_cue("reveal-fanfare", FANFARE_SOURCE, "atrim=start=10.60:end=13.99,atempo=1.356", 2.5)
