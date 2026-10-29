@@ -1,0 +1,7 @@
+# Item-get resynthesis for Hall 5
+
+2026-10-29. Owner supplied `doc/reference/music/item_get/oot_item_get.mp3` in the adjacent game repository and asked for a resynthesis split into the reveal's suspense and fanfare cues. This is the *Ocarina of Time* item-get music; the result retains its musical material and is a derivative. The game copies are for local review pending rights clearance for distribution.
+
+Reference: 13.479 s stereo MP3, with 1.868 s leading silence and 1.362 s trailing silence. `source/trimmed.wav` is the 10.25 s active region at 48 kHz stereo. The selected full cover is `renders/source-cover_2.wav` (also encoded as `renders/source-cover-selected.mp3` for review). Exact ACE-Step request: `logs/source-cover.json`; `acestep-v15-turbo`, cover strength 1.0, noise retention 0.5, thinking off, two random-seed takes. The other take is retained as `renders/source-cover_1.wav`.
+
+Time-aligned chroma comparison against the trimmed source: take 1, 0.791; take 2, 0.816. This checks pitch-content retention, not recording quality. The selected take keeps the reference's break around 7.0–7.9 s, with the fanfare onset near 7.94 s. `resources/sound/music/item-reveal/split-resynthesis.py` in the game repository cuts 4.40–6.90 s for suspense and 7.92–10.42 s for fanfare, padding the last 0.18 s as needed, then peak-sets around −7 dBFS and encodes mono MP3. The game's other two cues remain the earlier original additive synthesis.
