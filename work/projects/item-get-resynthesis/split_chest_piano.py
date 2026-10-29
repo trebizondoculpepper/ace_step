@@ -9,7 +9,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[4]
 SOURCE = Path(__file__).resolve().parent / "renders/chest-suspense-n070_1.wav"
 OUT = ROOT / "simulation_of_boring_things/resources/sound/music/item-reveal/reveal-suspense.mp3"
-DURATION = 4.0
+DURATION = 7.6
 
 
 def command(*args: str) -> subprocess.CompletedProcess[str]:
@@ -18,13 +18,13 @@ def command(*args: str) -> subprocess.CompletedProcess[str]:
 
 
 def main() -> None:
-    """Extract the first four seconds, peak-set them and encode the game cue."""
+    """Extract the complete suspense phrase, peak-set it and encode the game cue."""
     with tempfile.TemporaryDirectory() as temp:
         wav = Path(temp) / "cue.wav"
         filters = (
-            "atrim=start=0:duration=4,asetpts=PTS-STARTPTS,"
+            "atrim=start=0:duration=7.6,asetpts=PTS-STARTPTS,"
             "pan=mono|c0=0.5*c0+0.5*c1,"
-            "afade=t=in:st=0:d=0.005,afade=t=out:st=3.97:d=0.03"
+            "afade=t=in:st=0:d=0.005,afade=t=out:st=7.57:d=0.03"
         )
         command("ffmpeg", "-v", "error", "-y", "-i", str(SOURCE), "-af", filters,
                 "-ar", "48000", str(wav))
