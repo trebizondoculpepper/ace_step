@@ -62,3 +62,10 @@ included. The renders are in `source/full-*-n075_1.wav`; `mix_full.py` balances 
 Checks: lead 100% of 228 words, mix 97% (only extra "oh"s heard); no words heard in the instrumental; no
 timing drift; bass (isolated by demucs) on the right note 81% of steady frames, 2% a semitone out, weakest
 at 60-80 s (65%). Older renders deleted at the owner's request. Owner's verdict: pending.
+
+Brightness pass: owner liked the structure and choir but found the mix less bright than the original.
+Measured cause: the darkened lead (2-3 dB down at 2-8 kHz, 14 dB down at 8-11 kHz, +4 dB at 150-400 Hz)
+and a mix 6 LU quieter than the original (-15.7 against -9.8 LUFS). `mix_full.py` now tone-matches each layer
+to its source stem, adds `SPARKLE_DB`, de-esses and masters: `renders/going-for-gold-full-gospel-bright.*`.
+The stems are re-exported with the same tone but without mastering. The earlier `-full-gospel.*` is kept
+for comparison. Owner's verdict: pending.
