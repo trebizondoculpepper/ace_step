@@ -72,5 +72,11 @@ turn to mud when dropped two octaves, and the model pass roughened them.
 Second approach (owner's idea): `add_undertone.py` tracks the strongest single note in
 `xl-clean-s100-n075_1.wav` and adds one near-sine tone one or two octaves below, mixed directly with
 no model pass. Exports `renders/frys-cover-undertone-soft.*` (-14 dB below the lead) and `-full.*`
-(-8 dB). Silent between phrases and from the final chord on. Owner's verdict: pending.
+(-8 dB). Silent between phrases and from the final chord on. Owner: "sounds better".
+
+Third step (owner's idea: make it two flute players): `add_second_flute.py` plays the same low line
+as a synthesised low flute with its own vibrato, breath and room sound, each note late by its own
+small amount. Exports `renders/frys-cover-two-flutes-tight.*` (mean 29 ms late) and `-loose.*`
+(mean 51 ms), 9 dB below the lead. Melody similarity 0.960. Owner's verdict: pending.
+Owner hears the instruments as a flute and a synth; the render prompt said cor anglais, flute, oboe.
 Next: VHS effects.

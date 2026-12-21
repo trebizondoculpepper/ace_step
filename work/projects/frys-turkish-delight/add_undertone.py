@@ -81,8 +81,8 @@ def hold_pitch(midi, clear):
     return out
 
 
-def undertone(x):
-    """Return the synthesised undertone at the lead note's own level."""
+def low_line(x):
+    """Return (pitch in MIDI, amplitude) per hop for the line beneath the lead."""
     midi, amp, prom = track(x)
     t = np.arange(len(midi)) * HOP / r.SR
     live = (t < END_CHORD - 0.6) & (t > 2.5)
@@ -103,8 +103,13 @@ def undertone(x):
     last = 12.0
     for i in range(len(drop)):           # hold the octave through gaps so fades do not jump
         last = drop[i] = drop[i] if gate[i] else last
-    hz = 440 * 2**((smooth(midi, 9) - drop - 69) / 12)
-    env = smooth(amp * gate * clear, 41)
+    return midi - drop, smooth(amp * gate * clear, 41)
+
+
+def undertone(x):
+    """Return the synthesised undertone at the lead note's own level."""
+    line, env = low_line(x)
+    hz = 440 * 2**((smooth(line, 9) - 69) / 12)
     n = np.arange(len(x)) / HOP
     phase = 2 * np.pi * np.cumsum(np.interp(n, np.arange(len(hz)), hz)) / r.SR
     return np.interp(n, np.arange(len(env)), env) * (np.sin(phase) + 0.12 * np.sin(2 * phase))
