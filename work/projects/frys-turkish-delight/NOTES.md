@@ -80,3 +80,19 @@ small amount. Exports `renders/frys-cover-two-flutes-tight.*` (mean 29 ms late) 
 (mean 51 ms), 9 dB below the lead. Melody similarity 0.960. Owner's verdict: pending.
 Owner hears the instruments as a flute and a synth; the render prompt said cor anglais, flute, oboe.
 Next: VHS effects.
+
+## Percussion rebuilt, 2026-12-21
+
+Owner heard a bell rattle at 39 s and a back-masked cymbal at 47 s in the original, but brushed
+cymbals in the cover. Spectrograms agree: the original has dozens of fast separate strikes at
+39.2-41 s, and a metallic swell from about 46 s that stops dead at 49.1 s; the model blurred both.
+`add_percussion.py` ducks the cover's hiss there and adds a synthesised bell rattle (strike times
+measured from the original) and a synthesised crash, reversed. Levels are matched at 2.5-4.5 kHz.
+
+- `renders/frys-cover-full.*`: clean XL cover + second flute (tight) + percussion. Similarity 0.959.
+- `renders/frys-cover-percussion.*`: the same without the second flute. Similarity 0.963.
+- `renders/xl-clean-s100-n075_1.wav`: the clean cover all the scripts build from. Keep it.
+
+Older renders were deleted at the owner's request. The undertone and two-flute mixes can be remade
+in seconds with their scripts; the XL takes need re-rendering (requests are in `logs/`).
+Owner's verdict on the percussion: pending. Next: VHS effects.
