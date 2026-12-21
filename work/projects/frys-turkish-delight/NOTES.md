@@ -39,3 +39,31 @@ Downloaded `acestep-v15-xl-turbo` (4B DiT, 20 GB) and re-rendered with the ident
 16.5 dB below the full mix, against about 28 dB for the turbo take, so it is noticeably fuller.
 No speech detected. Exported as `renders/frys-cover-xl.wav` / `.mp3` (lowered 3 dB).
 Owner's listening verdict: pending.
+
+## Restoration and bass, 2026-12-21
+
+Goal: recover a clean, accurate version with little reinvention, then degrade it to sound like VHS.
+Owner preferred XL to turbo; the turbo renders (`orch-*`, `frys-cover-selected.*`) were deleted at
+the owner's request.
+
+- `restore.py`: `original.wav` -> `restored.wav` (copy: `renders/frys-original-cleaned.*`). Removes
+  15.625 kHz PAL line whistle (the loudest fault), a 12.4 kHz tone, rumble and hiss; replaces only
+  49.7-54.9 s with the demucs voice-free stem; treble lift up to 5 dB. The whistle showed no
+  meaningful speed error (sd 0.74 cents). Owner: "sounds good".
+- The source has almost nothing below ~290 Hz before 49 s, though the final chord's 185-260 Hz notes
+  recorded well, so the high voicing looks intentional.
+- `add_bass.py`: `restored.wav` -> `restored-bass.wav`; adds the music's own notes one and two octaves
+  down (an arrangement choice, not a recovery).
+
+XL turbo, strength 1.0, seed 1984; melody similarity against `restored.wav` (0.686 = unrelated):
+
+| take | source | score |
+|---|---|---|
+| xl-clean-s100-n075 | restored | 0.964 |
+| xl-clean-s100-n050 | restored | 0.948 |
+| xl-bass-s100-n075 | restored-bass | 0.955 |
+| xl-bass-s100-n050 | restored-bass | 0.940 |
+
+Retention above ~0.65 all snaps to the last step, so 1.0 equals 0.75. In both bass takes the model
+dropped most of the added bass during the high solo (25-38 s); n075 keeps more of it elsewhere.
+Recommended master: `xl-bass-s100-n075`. Owner's verdict: pending. Next: VHS effects.
