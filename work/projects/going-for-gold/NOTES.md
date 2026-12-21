@@ -46,3 +46,7 @@ original line. Check that score before mixing. The slap script, bass renders and
 deleted, and a gentler bass render was cancelled when the owner asked to revert.
 Current version: `renders/going-for-gold-n075.mp3` (full length, one-pass 0.75 cover, no added bass).
 Kept for possible reuse: the band layer, the singer layers and `mix_tv_cut.py`.
+
+Gospel singer without slap bass: `renders/going-for-gold-tv-cut-gospel.*` (deep source, 0.75) and
+`-gospel-lighter.*` (untouched source, 0.50). The bass in both is the original recording's own separated
+bass (`tv-bass.wav`), not a render. Owner's verdict: pending.

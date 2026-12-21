@@ -19,8 +19,8 @@ HERE = Path(__file__).resolve().parent
 SRC, OUT = HERE / "source", HERE / "renders"
 JUMP_FROM, JUMP_LEN = 37.70, 13.45      # s: approximate; refined to the beat by refine()
 VOICE_OUT = (32.6, 33.8)                # s: fade after the sung "gold"
-SNAP_LATE = 0.014                       # s: measured against the drums (0 for re-timed slap sources)
-TRIM_DB = {"band": 0.0, "bass": 4.0, "voice": 0.5}   # relative to the original's balance
+SNAP_LATE = 0.0                         # s: only needed for the deleted slap bass
+TRIM_DB = {"band": 0.0, "bass": 0.0, "voice": 0.5}   # relative to the original's balance
 
 
 def load(path):
