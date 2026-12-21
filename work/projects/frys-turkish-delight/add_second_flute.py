@@ -65,7 +65,7 @@ def room(x, rng, wet_db=-11.0, seconds=1.3):
 
 def main():
     """Mix and export both timings."""
-    x = r.load(u.RENDERS / "xl-clean-s100-n075_1.wav")
+    x = r.load(r.SRC / "cover-master.wav")
     line, env = u.low_line(x)
     for name, (mean, sd) in TIMING.items():
         rng = np.random.default_rng(1984)

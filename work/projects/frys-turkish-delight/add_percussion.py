@@ -5,8 +5,8 @@
 
 The rattle's strikes and both loudness curves are measured from the restored original; the sounds
 are synthesised (struck-metal modes), so they regain treble the tape lost. The cover's own hiss at
-those points is ducked first, keeping its pitched notes. Writes renders/frys-cover-percussion.*
-(no second flute), renders/frys-cover-full.* (with it) and logs/percussion-only.wav.
+those points is ducked first, keeping its pitched notes. Writes renders/frys-cover-percussion.*;
+add_drone_bass.py calls build() to get the same mix.
 """
 import subprocess
 
@@ -137,28 +137,20 @@ def export(x, name):
                     str(out.with_suffix(".mp3"))], check=True)
 
 
-def main():
-    """Synthesise, match, mix and export."""
+def build():
+    """Return the clean cover with its blurred percussion replaced."""
     rng = np.random.default_rng(1984)
-    src, cover = r.load(r.SRC / "restored.wav"), r.load(u.RENDERS / "xl-clean-s100-n075_1.wav")
+    src, cover = r.load(r.SRC / "restored.wav"), r.load(r.SRC / "cover-master.wav")
     size = min(len(src), len(cover))
     src, cover = src[:size], cover[:size]
     music = slice(36 * SR, 49 * SR)
     gain = band(cover, 300, 1000)[music].std() / band(src, 300, 1000)[music].std()
-    perc = follow(rattle(src, rng), src, RATTLE, 60, gain, 0.25) + follow(cymbal(size, rng), src, CYMBAL, 250, gain, 0.005)
+    perc = (follow(rattle(src, rng), src, RATTLE, 60, gain, 0.25)
+            + follow(cymbal(size, rng), src, CYMBAL, 250, gain, 0.005))
     perc = flute.room(perc, rng, wet_db=-15.0, seconds=0.9)
     perc = soften(perc) * np.clip((CYMBAL[1] + 0.03 - np.arange(size) / SR) / 0.03, 0, 1)
-    perc *= 10**(PERC_DB / 20)
-    base = duck_hiss(cover) + perc
-    export(base, "frys-cover-percussion")
-    line, env = u.low_line(cover)
-    mean, sd = flute.TIMING["tight"]
-    frng = np.random.default_rng(1984)
-    pitch, level, _ = flute.late_line(line, env, mean, sd, frng)
-    second = flute.room(flute.flute(pitch, level, size, frng), frng)
-    export(base + second * 10**(flute.LEVEL_DB / 20), "frys-cover-full")
-    r.save(r.SRC.parent / "logs/percussion-only.wav", perc * 0.5 / np.abs(perc).max())
+    return duck_hiss(cover) + perc * 10**(PERC_DB / 20)
 
 
 if __name__ == "__main__":
-    main()
+    export(build(), "frys-cover-percussion")

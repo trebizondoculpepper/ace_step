@@ -96,3 +96,18 @@ measured from the original) and a synthesised crash, reversed. Levels are matche
 Older renders were deleted at the owner's request. The undertone and two-flute mixes can be remade
 in seconds with their scripts; the XL takes need re-rendering (requests are in `logs/`).
 Owner: percussion "way too loud" at the matched level; now 10 dB lower (`PERC_DB`). Next: VHS effects.
+
+## Second flute dropped, bass under the drone, 2026-12-21
+
+Owner dropped the second flute and asked for the undertone idea on the synth drone.
+`add_drone_bass.py` plays only the root of each chord (two octaves below the drone, plus a quieter
+copy one octave below), as a soft detuned synth note, with no model pass. Correction to the earlier
+note: the drone is not a held F-G-A cluster but a chord progression, read from the restored original:
+
+Gm 1.1 | F 12.1 | Gm 17.7 | F 24.6 | Eb 26.9 | F 32.8 | D7 36.2 | Gm 37.8 | F 41.2 | Eb 41.9 |
+F 44.3 | D7 45.0 | Gm 46.7 | final low chord from about 50 s (s = start time)
+
+- `renders/frys-cover-bass-light.*` (bass 15 dB below the music) and `-deep.*` (9 dB below):
+  clean cover + percussion + drone bass. Similarity 0.960 / 0.951. Owner's verdict: pending.
+- The clean XL cover moved to `source/cover-master.wav`; every script builds from it. Keep it.
+- `frys-cover-full.*` and `frys-cover-percussion.*` deleted at the owner's request.

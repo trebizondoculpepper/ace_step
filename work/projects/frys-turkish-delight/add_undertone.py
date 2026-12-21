@@ -117,7 +117,7 @@ def undertone(x):
 
 def main():
     """Mix and export both levels."""
-    x = r.load(RENDERS / "xl-clean-s100-n075_1.wav")
+    x = r.load(r.SRC / "cover-master.wav")
     tone = undertone(x)
     for name, db in LEVELS.items():
         mix = x + tone * 10**(db / 20)
