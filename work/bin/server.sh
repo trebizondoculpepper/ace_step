@@ -22,7 +22,8 @@ case "${1:-status}" in
     mkdir -p "$WORK/logs"
     [ -f "$TIMINGS" ] || echo "timestamp,project,label,task,duration_s,batch,elapsed_s" > "$TIMINGS"
     cd "$REPO"
-    export ACESTEP_LM_BACKEND=mlx TOKENIZERS_PARALLELISM=false ACESTEP_INIT_LLM=true
+    export ACESTEP_LM_BACKEND=mlx TOKENIZERS_PARALLELISM=false
+    export ACESTEP_INIT_LLM="${INIT_LLM:-false}"   # LM only needed for --thinking / audio analysis
     export ACESTEP_NO_INIT=false        # load models at startup so readiness == ready to generate
     export HF_HUB_OFFLINE=1             # never silently download models
     export ACESTEP_CONFIG_PATH="$DIT_MODEL"

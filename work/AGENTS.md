@@ -94,6 +94,9 @@ time when it finishes.
   2026-12-21; the 2B `acestep-v15-turbo` was deleted). `server.sh` selects it via
   `DIT_MODEL` -> `ACESTEP_CONFIG_PATH`. Other launchers (Gradio scripts) still default to
   `acestep-v15-turbo` and would try to download it; pass the XL model to them.
+- **Memory**: with the XL DiT plus the LM the server reached 41 GB on this 34 GB Mac (heavy swap,
+  2026-12-21). `server.sh` therefore skips the LM; use `INIT_LLM=true work/bin/server.sh start` for
+  `--thinking` or `full_analysis_only`. Covers do not need it.
 - **The skill's default config points at the hosted `api.acemusic.ai`.**
   `.claude/skills/acestep/scripts/config.json` is now set to `http://127.0.0.1:8001`,
   `api_mode: native`, `audio_format: wav`. That file is gitignored, so on a fresh clone run
