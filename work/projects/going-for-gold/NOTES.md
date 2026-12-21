@@ -20,3 +20,20 @@ Owner on the first full-length take: the slap bass "seems to be gone".
 Reprise: the bed under the announcer (TV 34.2-38.9 s) is the "Go for it" chorus backing, which is
 34.2 s onward in `tv-full.wav`. Plan: after the ending, repeat 8 bars of band + bass (no voice) from
 there with a 12 s fade-out.
+
+## TV cut, 2026-12-21
+
+- Owner on the full-length takes: 0.36 "terrible", 0.75 "great". Everything now uses 0.75 where possible.
+- `original3.wav`: first 90 s of a 1995 episode (https://www.youtube.com/watch?v=8yAocvWtkEc). Same recording
+  as the TV opening, starting ~13.6 s in. It shows the true ending: verse, a short instrumental chorus under
+  the announcer, then a jump (about 37.7 s, 8 bars) to the last phrase and final hits. This replaces the
+  planned 12 s reprise.
+- `add_slap.py` -> `tv-bass-slap.wav`: synthesised slap on 249 tracked notes. The render used a version whose
+  snap was 14 ms early; `mix_tv_cut.py` corrects that (`SNAP_LATE`). The script is now fixed, so set
+  `SNAP_LATE = 0` if the bass is re-rendered.
+- Singer: owner hears the original as a deep, husky gospel baritone (not as deep as Barry White) and found the
+  first voice wrong. `deepen_voice.py` -> `tv-vocals-deep.wav` lowers the resonances, not the notes.
+- `mix_tv_cut.py` -> `renders/going-for-gold-tv-cut-<name>.*` (45.4 s): `husky` (deep source, 0.75),
+  `husky-freer` (deep source, 0.50), `husky-natural` (untouched source, 0.50), `tenor` (0.50).
+  All share `layer-band-n075` and `layer-bass-n075` (bass +4 dB). `check_words.py`: 100% of words in the
+  first three mixed. Owner's verdict: pending.
