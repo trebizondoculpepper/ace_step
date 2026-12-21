@@ -50,3 +50,15 @@ Kept for possible reuse: the band layer, the singer layers and `mix_tv_cut.py`.
 Gospel singer without slap bass: `renders/going-for-gold-tv-cut-gospel.*` (deep source, 0.75) and
 `-gospel-lighter.*` (untouched source, 0.50). The bass in both is the original recording's own separated
 bass (`tv-bass.wav`), not a render. Owner's verdict: pending.
+
+## Full-length gospel version with stems, 2026-12-21
+
+Owner liked `tv-cut-gospel` ("much better" singer) and asked for the full length, plus a choir layer and a
+pure instrumental. Rendered at 0.75 from `original.wav`'s layers: lead (`deepen_voice.py` source, husky
+gospel prompt), "Go for it" choruses (gospel choir prompt), and the whole backing in one take, bass
+included. The renders are in `source/full-*-n075_1.wav`; `mix_full.py` balances them and writes
+`renders/going-for-gold-full-{gospel,instrumental,lead-vocal,choir}.*`, which add up to the mix.
+
+Checks: lead 100% of 228 words, mix 97% (only extra "oh"s heard); no words heard in the instrumental; no
+timing drift; bass (isolated by demucs) on the right note 81% of steady frames, 2% a semitone out, weakest
+at 60-80 s (65%). Older renders deleted at the owner's request. Owner's verdict: pending.

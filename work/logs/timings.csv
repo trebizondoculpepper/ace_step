@@ -204,3 +204,7 @@ timestamp,project,label,task,duration_s,batch,elapsed_s
 2026-12-21T17:15:11Z,going-for-gold,layer-tenor-n075,cover,59,1,430
 2026-12-21T17:17:31Z,going-for-gold,layer-band-n075,cover,59,1,433
 2026-12-21T17:19:55Z,going-for-gold,layer-husky-n050,cover,59,1,424
+2026-12-21T17:26:35Z,-,server-start,load,0,0,131
+2026-12-21T17:28:56Z,going-for-gold,full-gospel-n075,cover,144,1,141
+2026-12-21T17:31:33Z,going-for-gold,full-choir-n075,cover,144,1,298
+2026-12-21T17:34:09Z,going-for-gold,full-music-n075,cover,144,1,313

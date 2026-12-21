@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Darken the sung layer without changing its notes: deepen_voice.py -> source/tv-vocals-deep.wav.
+"""Darken a sung layer without changing its notes: deepen_voice.py [in.wav out.wav] (in source/).
+
+Default: tv-vocals.wav -> tv-vocals-deep.wav.
 
 Shifts the vocal resonances (formants) down, as a larger chest and throat would, and warms the low
 mids. Pitch, timing and words stay as sung.
 """
 import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -16,7 +19,8 @@ SRC = Path(__file__).resolve().parent / "source"
 
 def main():
     """Warp each frame's spectral envelope and resynthesise."""
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(SRC / "tv-vocals.wav"), "-af",
+    src, dst = sys.argv[1:3] if len(sys.argv) > 2 else ("tv-vocals.wav", "tv-vocals-deep.wav")
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(SRC / src), "-af",
                           "pan=mono|c0=0.5*c0+0.5*c1", "-ar", str(SR), "-f", "f32le", "-"],
                          capture_output=True, check=True).stdout
     x = np.frombuffer(raw, np.float32).astype(float)
@@ -41,7 +45,7 @@ def main():
     y = (out / np.maximum(norm, 1e-3))[N:N + len(x)]
     y *= np.abs(x).max() / np.abs(y).max()
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
-                    "-af", "pan=stereo|c0=c0|c1=c0", "-c:a", "pcm_s24le", str(SRC / "tv-vocals-deep.wav")],
+                    "-af", "pan=stereo|c0=c0|c1=c0", "-c:a", "pcm_s24le", str(SRC / dst)],
                    input=y.astype(np.float32).tobytes(), check=True)
 
 
