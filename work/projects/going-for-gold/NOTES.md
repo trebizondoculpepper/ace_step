@@ -37,3 +37,12 @@ there with a 12 s fade-out.
   `husky-freer` (deep source, 0.50), `husky-natural` (untouched source, 0.50), `tenor` (0.50).
   All share `layer-band-n075` and `layer-bass-n075` (bass +4 dB). `check_words.py`: 100% of words in the
   first three mixed. Owner's verdict: pending.
+
+## Slap bass rejected, 2026-12-21
+
+Owner on the TV cuts: the slap bass was "absurdly exaggerated and out of tune". Cause: synthesised slaps on
+estimated pitches with stretched overtones, mixed 4 dB up; the rendered bass scored only 0.62 against the
+original line. Check that score before mixing. The slap script, bass renders and all `tv-cut` mixes were
+deleted, and a gentler bass render was cancelled when the owner asked to revert.
+Current version: `renders/going-for-gold-n075.mp3` (full length, one-pass 0.75 cover, no added bass).
+Kept for possible reuse: the band layer, the singer layers and `mix_tv_cut.py`.
