@@ -66,4 +66,11 @@ XL turbo, strength 1.0, seed 1984; melody similarity against `restored.wav` (0.6
 
 Retention above ~0.65 all snaps to the last step, so 1.0 equals 0.75. In both bass takes the model
 dropped most of the added bass during the high solo (25-38 s); n075 keeps more of it elsewhere.
-Recommended master: `xl-bass-s100-n075`. Owner's verdict: pending. Next: VHS effects.
+Owner's verdict on the bass takes: "really nasty". Likely cause: the drone's adjacent notes (F, G, A)
+turn to mud when dropped two octaves, and the model pass roughened them.
+
+Second approach (owner's idea): `add_undertone.py` tracks the strongest single note in
+`xl-clean-s100-n075_1.wav` and adds one near-sine tone one or two octaves below, mixed directly with
+no model pass. Exports `renders/frys-cover-undertone-soft.*` (-14 dB below the lead) and `-full.*`
+(-8 dB). Silent between phrases and from the final chord on. Owner's verdict: pending.
+Next: VHS effects.
