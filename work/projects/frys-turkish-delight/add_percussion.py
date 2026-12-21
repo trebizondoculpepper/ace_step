@@ -20,6 +20,7 @@ SR = r.SR
 RATTLE, CYMBAL = (39.2, 40.95), (45.9, 49.10)   # s
 BAND = (2500, 4500)                            # Hz: where levels are matched to the original
 BELLS = 26
+PERC_DB = -10.0                                # trim below the original's measured level (owner's taste)
 
 
 def band(x, lo, hi):
@@ -147,6 +148,7 @@ def main():
     perc = follow(rattle(src, rng), src, RATTLE, 60, gain, 0.25) + follow(cymbal(size, rng), src, CYMBAL, 250, gain, 0.005)
     perc = flute.room(perc, rng, wet_db=-15.0, seconds=0.9)
     perc = soften(perc) * np.clip((CYMBAL[1] + 0.03 - np.arange(size) / SR) / 0.03, 0, 1)
+    perc *= 10**(PERC_DB / 20)
     base = duck_hiss(cover) + perc
     export(base, "frys-cover-percussion")
     line, env = u.low_line(cover)

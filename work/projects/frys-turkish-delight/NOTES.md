@@ -95,4 +95,4 @@ measured from the original) and a synthesised crash, reversed. Levels are matche
 
 Older renders were deleted at the owner's request. The undertone and two-flute mixes can be remade
 in seconds with their scripts; the XL takes need re-rendering (requests are in `logs/`).
-Owner's verdict on the percussion: pending. Next: VHS effects.
+Owner: percussion "way too loud" at the matched level; now 10 dB lower (`PERC_DB`). Next: VHS effects.
