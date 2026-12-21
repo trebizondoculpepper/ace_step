@@ -79,7 +79,8 @@ time when it finishes.
 
 - `generate.py` prints an estimate from `logs/timings.csv` (avg seconds per generated
   audio-second × duration × batch) and an elapsed tick every 30 s.
-- `server.sh start` prints load progress; model load is ~30 s with the 1.7B LM (2026-10-10).
+- `server.sh start` prints load progress; with the XL turbo DiT and 1.7B LM, load is ~3 min
+  (176 s on 2026-12-21). A 59 s cover takes ~2 min (114 s), about twice the old turbo.
 - Run anything over ~1 min in the background and check in with the user, rather than
   blocking silently.
 - If a step will download something, say so and estimate size/time first.
@@ -89,7 +90,10 @@ time when it finishes.
 - **Don't let the server auto-pick the LM.** On this 25 GB Mac it picks
   `acestep-5Hz-lm-4B`, which is not installed and triggers a multi-GB download at
   <1 MB/s (≈1–2 h). `server.sh` pins `acestep-5Hz-lm-1.7B` and sets `HF_HUB_OFFLINE=1`.
-  Installed LMs: 0.6B, 1.7B. DiT: `acestep-v15-turbo`.
+  Installed LMs: 0.6B, 1.7B. DiT: `acestep-v15-xl-turbo` only (4B, 20 GB, installed
+  2026-12-21; the 2B `acestep-v15-turbo` was deleted). `server.sh` selects it via
+  `DIT_MODEL` -> `ACESTEP_CONFIG_PATH`. Other launchers (Gradio scripts) still default to
+  `acestep-v15-turbo` and would try to download it; pass the XL model to them.
 - **The skill's default config points at the hosted `api.acemusic.ai`.**
   `.claude/skills/acestep/scripts/config.json` is now set to `http://127.0.0.1:8001`,
   `api_mode: native`, `audio_format: wav`. That file is gitignored, so on a fresh clone run

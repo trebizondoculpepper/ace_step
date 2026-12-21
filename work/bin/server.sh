@@ -12,6 +12,7 @@ PIDFILE="$WORK/logs/server.pid"
 TIMINGS="$WORK/logs/timings.csv"
 URL="http://127.0.0.1:8001"
 LM_MODEL="${LM_MODEL:-acestep-5Hz-lm-1.7B}"   # installed locally; 4B is NOT (multi-GB download)
+DIT_MODEL="${DIT_MODEL:-acestep-v15-xl-turbo}"   # music (DiT) model; only XL turbo is installed
 
 health() { curl -sf "$URL/health" 2>/dev/null || true; }
 
@@ -24,11 +25,12 @@ case "${1:-status}" in
     export ACESTEP_LM_BACKEND=mlx TOKENIZERS_PARALLELISM=false ACESTEP_INIT_LLM=true
     export ACESTEP_NO_INIT=false        # load models at startup so readiness == ready to generate
     export HF_HUB_OFFLINE=1             # never silently download models
+    export ACESTEP_CONFIG_PATH="$DIT_MODEL"
     start=$(date +%s)
     nohup uv run --offline acestep-api --host 127.0.0.1 --port 8001 \
       --lm-model-path "$LM_MODEL" > "$LOG" 2>&1 &
     echo $! > "$PIDFILE"
-    echo "Starting server (LM=$LM_MODEL), log: $LOG"
+    echo "Starting server (DiT=$DIT_MODEL, LM=$LM_MODEL), log: $LOG"
     while :; do
       h=$(health)
       if echo "$h" | grep -q '"models_initialized":true'; then break; fi

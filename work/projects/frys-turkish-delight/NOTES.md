@@ -30,3 +30,12 @@ Selected: `renders/frys-cover-selected.wav` and `.mp3` (n050, lowered 3 dB, no o
 A transcription check found no speech. Low-frequency level (80-200 Hz) relative to the whole mix
 matches the source, so the cover is still light on bass until the final chord.
 Owner's listening verdict: pending.
+
+## XL turbo re-render, 2026-12-21
+
+Downloaded `acestep-v15-xl-turbo` (4B DiT, 20 GB) and re-rendered with the identical request
+(caption, strength 1.0, melody retention 0.50, seed 1984): `renders/xl-s100-n050_1.wav`,
+114 s to render. Melody similarity 0.957 (turbo take 0.929). Low end (80-200 Hz) sits about
+16.5 dB below the full mix, against about 28 dB for the turbo take, so it is noticeably fuller.
+No speech detected. Exported as `renders/frys-cover-xl.wav` / `.mp3` (lowered 3 dB).
+Owner's listening verdict: pending.
